@@ -5,6 +5,7 @@ namespace app\models;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\models\Application;
+use Yii;
 
 /**
  * ApplicationSearch represents the model behind the search form of `app\models\Application`.
@@ -73,6 +74,12 @@ class ApplicationSearch extends Application
             ->andFilterWhere(['like', 'status', $this->status])
             ->andFilterWhere(['like', 'feedback', $this->feedback])
             ->andFilterWhere(['like', 'reject_reason', $this->reject_reason]);
+
+            if (!Yii::$app->user->identity->isAdmin()) {
+                $query->andFilterWhere([
+                    'user_id' => Yii::$app->user->identity->id,
+                ]);
+            }
 
         return $dataProvider;
     }
