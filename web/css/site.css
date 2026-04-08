@@ -40,10 +40,6 @@ a.desc:after {
     border-bottom-width: 0;
 }
 
-.grid-view th {
-    white-space: nowrap;
-}
-
 .hint-block {
     display: block;
     margin-top: 5px;
@@ -86,3 +82,19 @@ a.desc:after {
 .form-group {
     margin-bottom: 1rem;
 }
+
+/* PKGH { */
+.alumni {
+  font-family: alumni;
+}
+
+@font-face {
+  font-family: "alumni";
+  src: url("/fonts/RubikBubbles-Regular.ttf");
+}
+
+.grid-view {
+    word-break: break-word;
+}
+
+/* } PKGH */

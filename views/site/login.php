@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php ActiveForm::end(); ?>
 
             <div>
-                Ещё не зарегистрированы?
+                Ещё не зарегистрированы? <?= Html::a('Регистрация', ['/user/create']) ?>
             </div>
 
         </div>

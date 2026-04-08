@@ -27,9 +27,13 @@ use yii\bootstrap5\ActiveForm;
     <?= $form->field($model, 'consent')->checkbox() ?>
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Создать пользователя', ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>
+
+    <div>
+        Уже есть аккаунт? <?= Html::a('Авторизация', ['/site/login']) ?>
+    </div>
 
 </div>
