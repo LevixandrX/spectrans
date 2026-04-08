@@ -72,17 +72,17 @@ class Application extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'user_id' => 'User ID',
-            'type_tech' => 'Type Tech',
-            'adress' => 'Adress',
-            'start_date' => 'Start Date',
-            'start_time' => 'Start Time',
-            'work_hours' => 'Work Hours',
-            'payment' => 'Payment',
-            'operator' => 'Operator',
-            'status' => 'Status',
-            'feedback' => 'Feedback',
-            'reject_reason' => 'Reject Reason',
+            'user_id' => 'ID пользователя',
+            'type_tech' => 'Вид техники',
+            'adress' => 'Адрес работ',
+            'start_date' => 'Дата начала',
+            'start_time' => 'Время начала',
+            'work_hours' => 'Продолжительность работ (в часах)',
+            'payment' => 'Способ оплаты',
+            'operator' => 'Наличие оператора',
+            'status' => 'Статус',
+            'feedback' => 'Отзыв',
+            'reject_reason' => 'Причина отказа',
         ];
     }
 

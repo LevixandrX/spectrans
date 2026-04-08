@@ -8,6 +8,7 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use Yii;
+use yii\web\ForbiddenHttpException;
 
 /**
  * ApplicationController implements the CRUD actions for Application model.
@@ -141,6 +142,11 @@ class ApplicationController extends Controller
     protected function findModel($id)
     {
         if (($model = Application::findOne(['id' => $id])) !== null) {
+            if (!Yii::$app->user->identity->isAdmin()) {
+                if ($model->user_id != Yii::$app->user->identity->id) {
+                    throw new ForbiddenHttpException();
+                }
+            }
             return $model;
         }
 
