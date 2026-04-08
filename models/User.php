@@ -21,7 +21,7 @@ use yii\web\IdentityInterface;
  */
 class User extends \yii\db\ActiveRecord implements IdentityInterface
 {
-
+    public $password_repeat;
 
     /**
      * {@inheritdoc}
@@ -37,10 +37,17 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
+            [['full_name'], 'match', 'pattern' => '/^[а-яё\s]+$/iu', 'message' => 'Только кириллица и пробелы'],
+            [['username'], 'match', 'pattern' => '/^[a-z0-9]+$/i', 'message' => 'Только латиница и цифры'],
+            [['username'], 'string', 'min' => 6],
+            [['email'], 'email'],
+            [['password'], 'string', 'min' => 8],
+            [['password_repeat'], 'compare', 'compareAttribute' => 'password', 'message' => 'Пароли должны совпадать'],
+            [['consent'], 'compare', 'compareValue' => true, 'message' => 'Согласие обязательно'],
             [['admin'], 'default', 'value' => 0],
-            [['username', 'password', 'full_name', 'phone', 'email', 'consent'], 'required'],
+            [['username', 'full_name', 'phone', 'email', 'password', 'password_repeat', 'consent'], 'required'],
             [['consent', 'admin'], 'integer'],
-            [['username', 'password', 'full_name', 'email'], 'string', 'max' => 255],
+            [['username', 'full_name', 'email', 'password', 'password_repeat'], 'string', 'max' => 255],
             [['phone'], 'string', 'max' => 50],
             [['username'], 'unique'],
             [['email'], 'unique'],
@@ -54,12 +61,13 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     {
         return [
             'id' => 'ID',
-            'username' => 'Username',
-            'password' => 'Password',
-            'full_name' => 'Full Name',
-            'phone' => 'Phone',
-            'email' => 'Email',
-            'consent' => 'Consent',
+            'username' => 'Логин',
+            'full_name' => 'ФИО',
+            'phone' => 'Телефон',
+            'email' => 'Емейл',
+            'password' => 'Пароль',
+            'password_repeat' => 'Повтор пароля',
+            'consent' => 'Согласие на обработку данных',
             'admin' => 'Admin',
         ];
     }
