@@ -134,7 +134,8 @@ class UserController extends Controller
     protected function findModel($id)
     {
         if (($model = User::findOne(['id' => $id])) !== null) {
-            return $model;
+            Yii::$app->session->setFlash('success', 'Пользователь зарегистрирован');
+            return $this->redirect(['/application']);
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
