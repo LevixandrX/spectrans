@@ -53,8 +53,19 @@ class Application extends \yii\db\ActiveRecord
     {
         return [
             [['status'], 'default', 'value' => 'Новая'],
-            [['user_id', 'type_tech', 'adress', 'start_date', 'start_time', 'work_hours', 'payment', 'operator', 'feedback', 'reject_reason'], 'required'],
-            [['user_id', 'work_hours', 'operator'], 'integer'],
+            [['feedback'], 'default', 'value' => ''],
+            [['reject_reason'], 'default', 'value' => ''],
+            [
+                ['reject_reason'],
+                'required',
+                'when' => function ($model) {
+                    return $model->status === 'Отказано';
+                },
+                'message' => 'Укажите причину отказа'
+            ],
+            [['user_id', 'type_tech', 'adress', 'start_date', 'start_time', 'work_hours', 'payment', 'operator'], 'required'],
+            [['user_id', 'operator'], 'integer'],
+            [['work_hours'], 'integer', 'min' => 1],
             [['type_tech', 'payment', 'status', 'feedback', 'reject_reason'], 'string'],
             [['start_date', 'start_time'], 'safe'],
             [['adress'], 'string', 'max' => 255],

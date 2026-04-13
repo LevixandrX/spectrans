@@ -109,9 +109,21 @@ class ApplicationController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+        if ($this->request->isPost) {
+        $model->load($this->request->post());
+
+        // PKGH если выбрано "Отказано" и причина пустая {
+        if ($model->status === Application::STATUS_OTKAZANO && empty($model->reject_reason)) {
+            return $this->render('update', [
+                'model' => $model,
+            ]);
+        }
+        // } PKGH
+
+        if ($model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
+    }
 
         return $this->render('update', [
             'model' => $model,

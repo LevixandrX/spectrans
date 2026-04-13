@@ -12,30 +12,42 @@ use yii\bootstrap5\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'user_id')->textInput() ?>
+    <?php if ($model->isNewRecord) : ?>
+        <?= $form->field($model, 'user_id')->hiddenInput(['value' => Yii::$app->user->id])->label(false) ?>
+    <?php else : ?>
+        <?= $form->field($model, 'user_id')->hiddenInput()->label(false) ?>
+    <?php endif ?>
 
-    <?= $form->field($model, 'type_tech')->dropDownList([ 'Трактор' => 'Трактор', 'Погрузчик' => 'Погрузчик', 'Самосвал' => 'Самосвал', ], ['prompt' => '']) ?>
+    <?php if (!Yii::$app->user->identity->isAdmin() && $model->isNewRecord) : ?>
+        <?= $form->field($model, 'type_tech')->dropDownList(['Трактор' => 'Трактор', 'Погрузчик' => 'Погрузчик', 'Самосвал' => 'Самосвал',], ['prompt' => '']) ?>
 
-    <?= $form->field($model, 'adress')->textInput(['maxlength' => true]) ?>
+        <?= $form->field($model, 'adress')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'start_date')->textInput() ?>
+        <?= $form->field($model, 'start_date')->input('date') ?>
 
-    <?= $form->field($model, 'start_time')->textInput() ?>
+        <?= $form->field($model, 'start_time')->input('time') ?>
 
-    <?= $form->field($model, 'work_hours')->textInput() ?>
+        <?= $form->field($model, 'work_hours')->textInput(['type' => 'number', 'min' => 1]) ?>
 
-    <?= $form->field($model, 'payment')->dropDownList([ 'Наличными рублями' => 'Наличными рублями', 'Цифровыми рублями' => 'Цифровыми рублями', ], ['prompt' => '']) ?>
+        <?= $form->field($model, 'payment')->dropDownList(['Наличными рублями' => 'Наличными рублями', 'Цифровыми рублями' => 'Цифровыми рублями',], ['prompt' => '']) ?>
 
-    <?= $form->field($model, 'operator')->textInput() ?>
+        <?= $form->field($model, 'operator')->checkbox() ?>
+    <?php endif ?>
 
-    <?= $form->field($model, 'status')->dropDownList([ 'Новая' => 'Новая', 'Принято' => 'Принято', 'Отказано' => 'Отказано', 'Выполнено' => 'Выполнено', ], ['prompt' => '']) ?>
+    <?php if (Yii::$app->user->identity->isAdmin() && !$model->isNewRecord) : ?>
+        <?= $form->field($model, 'status')->dropDownList(['Новая' => 'Новая', 'Принято' => 'Принято', 'Отказано' => 'Отказано', 'Выполнено' => 'Выполнено',], ['prompt' => '']) ?>
+    <?php endif ?>
 
-    <?= $form->field($model, 'feedback')->textarea(['rows' => 6]) ?>
+    <?php if (!Yii::$app->user->identity->isAdmin() && !$model->isNewRecord && $model->status === 'Выполнено') : ?>
+        <?= $form->field($model, 'feedback')->textarea(['rows' => 6]) ?>
+    <?php endif ?>
 
-    <?= $form->field($model, 'reject_reason')->textarea(['rows' => 6]) ?>
+    <?php if (Yii::$app->user->identity->isAdmin() && $model->status === 'Отказано') : ?>
+        <?= $form->field($model, 'reject_reason')->textarea(['rows' => 6]) ?>
+    <?php endif ?>
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Отправить', ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

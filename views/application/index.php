@@ -19,38 +19,51 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <p>
         <?php
-            if (!Yii::$app->user->identity->isAdmin()) {
-                echo Html::a('Создать заявку', ['create'], ['class' => 'btn btn-success']);
-            }
+        if (!Yii::$app->user->identity->isAdmin()) {
+            echo Html::a('Создать заявку', ['create'], ['class' => 'btn btn-success']);
+        }
         ?>
-        
+
     </p>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    <?php // echo $this->render('_search', ['model' => $searchModel]); 
+    ?>
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
-            'user_id',
+            [
+                'attribute' => 'user_id',
+                'value' => 'user.username',
+                'label' => 'Пользователь'
+            ],
             'type_tech',
             'adress',
             'start_date',
-            //'start_time',
-            //'work_hours',
-            //'payment',
+            'start_time',
+            'work_hours',
+            'payment',
             //'operator',
-            //'status',
+            'status',
             //'feedback:ntext',
             //'reject_reason:ntext',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Application $model, $key, $index, $column) {
                     return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+                },
+                'template' => '{view} {update} {delete}',
+                'visibleButtons' => [
+                    'view' => true,
+                    'update' => function ($model) {
+                        return Yii::$app->user->identity->isAdmin() || (!Yii::$app->user->identity->isAdmin() && $model->status === 'Выполнено');
+                    },
+                    'delete' => function ($model) {
+                        return !Yii::$app->user->identity->isAdmin() && $model->status === 'Новая';
+                    }
+                ]
             ],
         ],
     ]); ?>

@@ -48,6 +48,9 @@ class ApplicationSearch extends Application
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => [
+                'pageSize' => 5,
+            ],
         ]);
 
         $this->load($params, $formName);
@@ -75,11 +78,11 @@ class ApplicationSearch extends Application
             ->andFilterWhere(['like', 'feedback', $this->feedback])
             ->andFilterWhere(['like', 'reject_reason', $this->reject_reason]);
 
-            if (!Yii::$app->user->identity->isAdmin()) {
-                $query->andFilterWhere([
-                    'user_id' => Yii::$app->user->identity->id,
-                ]);
-            }
+        if (!Yii::$app->user->identity->isAdmin()) {
+            $query->andFilterWhere([
+                'user_id' => Yii::$app->user->identity->id,
+            ]);
+        }
 
         return $dataProvider;
     }

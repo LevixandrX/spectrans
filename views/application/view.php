@@ -16,31 +16,52 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
-            'class' => 'btn btn-danger',
-            'data' => [
-                'confirm' => 'Are you sure you want to delete this item?',
-                'method' => 'post',
-            ],
-        ]) ?>
+        <?php if (Yii::$app->user->identity->isAdmin()) { ?>
+            <?= Html::a('Изменить статус', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+        <?php } ?>
+        <?php if (!Yii::$app->user->identity->isAdmin() && $model->status == "Выполнено") { ?>
+            <?= Html::a('Оставить отзыв', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+        <?php } ?>
+        <?php if (!Yii::$app->user->identity->isAdmin() && $model->status == "Новая") { ?>
+            <?= Html::a('Удалить', ['delete', 'id' => $model->id], [
+                'class' => 'btn btn-danger',
+                'data' => [
+                    'confirm' => 'Удалить?',
+                    'method' => 'post',
+                ],
+            ]) ?>
+        <?php } ?>
     </p>
 
     <?= DetailView::widget([
         'model' => $model,
         'attributes' => [
             'id',
-            'user_id',
+            [
+                'attribute' => 'user.username',
+                'label' => 'Пользователь',
+            ],
             'type_tech',
             'adress',
             'start_date',
             'start_time',
             'work_hours',
             'payment',
-            'operator',
+            [
+                'attribute' => 'operator',
+                'value' => $model->operator ? 'Да' : 'Нет',
+            ],
             'status',
-            'feedback:ntext',
-            'reject_reason:ntext',
+            [
+                'attribute' => 'feedback',
+                'format' => 'ntext',
+                'visible' => $model->status === 'Выполнено',
+            ],
+            [
+                'attribute' => 'reject_reason',
+                'format' => 'ntext',
+                'visible' => $model->status === 'Отказано',
+            ],
         ],
     ]) ?>
 

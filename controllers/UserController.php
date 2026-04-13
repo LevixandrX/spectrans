@@ -79,7 +79,8 @@ class UserController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+                Yii::$app->session->setFlash('success', 'Пользователь зарегистрирован');
+                return $this->redirect(['/application']);
             }
         } else {
             $model->loadDefaultValues();
@@ -134,8 +135,7 @@ class UserController extends Controller
     protected function findModel($id)
     {
         if (($model = User::findOne(['id' => $id])) !== null) {
-            Yii::$app->session->setFlash('success', 'Пользователь зарегистрирован');
-            return $this->redirect(['/application']);
+            return $model;
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
