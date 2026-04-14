@@ -85,6 +85,8 @@ class ApplicationController extends Controller
     {
         $model = new Application();
 
+        $model->user_id = Yii::$app->user->identity->id;
+
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);

@@ -12,12 +12,6 @@ use yii\bootstrap5\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?php if ($model->isNewRecord) : ?>
-        <?= $form->field($model, 'user_id')->hiddenInput(['value' => Yii::$app->user->id])->label(false) ?>
-    <?php else : ?>
-        <?= $form->field($model, 'user_id')->hiddenInput()->label(false) ?>
-    <?php endif ?>
-
     <?php if (!Yii::$app->user->identity->isAdmin() && $model->isNewRecord) : ?>
         <?= $form->field($model, 'type_tech')->dropDownList(['Трактор' => 'Трактор', 'Погрузчик' => 'Погрузчик', 'Самосвал' => 'Самосвал',], ['prompt' => '']) ?>
 
