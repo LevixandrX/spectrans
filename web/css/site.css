@@ -84,17 +84,103 @@ a.desc:after {
 }
 
 /* PKGH { */
-.alumni {
-  font-family: alumni;
+.rubik {
+  font-family: rubik;
 }
 
 @font-face {
-  font-family: "alumni";
+  font-family: "rubik";
   src: url("/fonts/RubikBubbles-Regular.ttf");
 }
 
 .grid-view {
     word-break: break-word;
+}
+
+.logo {
+    width: 40px;
+    height: 30px;
+    animation: logoRotate 3s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes logoRotate {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+#mainCarousel, .carousel-inner img {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    #mainCarousel, .carousel-inner img {
+        height: 350px;
+    }
+}
+
+@media (max-width: 576px) {
+    #mainCarousel, .carousel-inner img {
+        height: 250px;
+    }
+}
+
+.catalog {
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+}
+
+.advantage-icons {
+    width: 50px;
+    height: 50px;
+}
+
+main {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert,
+.alert-success,
+.alert-dismissible,
+.error-summary,
+.invalid,
+.invalid-feedback,
+.help-block,
+.hint-block {
+    animation: slideMessage 0.4s ease-out;
+}
+
+@keyframes slideMessage {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* } PKGH */

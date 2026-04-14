@@ -10,6 +10,7 @@ use yii\filters\VerbFilter;
 use Yii;
 use yii\web\Response;
 use yii\bootstrap5\ActiveForm;
+use yii\web\ForbiddenHttpException;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -32,6 +33,24 @@ class UserController extends Controller
                 ],
             ]
         );
+    }
+
+    public function beforeAction($action)
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        // регистрация только для гостей; админ проходит ниже и тоже может открыть create
+        if ($action->id === 'create' && Yii::$app->user->isGuest) {
+            return true;
+        }
+
+        if (Yii::$app->user->isGuest || !Yii::$app->user->identity->isAdmin()) {
+            throw new ForbiddenHttpException();
+        }
+
+        return true;
     }
 
     /**

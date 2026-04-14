@@ -32,7 +32,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <header id="header">
     <?php
     NavBar::begin([
-        'brandLabel' => Html::img('@web/images/logo.png', ['class' => 'logo','alt' => 'logo']) . Yii::$app->name,
+        'brandLabel' => Html::img('@web/images/logo.png', ['class' => 'logo', 'alt' => 'logo']) . "<span class='ms-3 rubik'>" . Yii::$app->name . "</span>",
         'brandUrl' => Yii::$app->homeUrl,
         'options' => ['class' => 'navbar-expand-md navbar-dark bg-primary fixed-top']
     ]);

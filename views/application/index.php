@@ -37,6 +37,7 @@ $this->params['breadcrumbs'][] = $this->title;
             [
                 'attribute' => 'user_id',
                 'value' => 'user.username',
+                'visible' => Yii::$app->user->identity->isAdmin(),
                 'label' => 'Пользователь'
             ],
             'type_tech',

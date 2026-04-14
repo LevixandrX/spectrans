@@ -28,13 +28,11 @@ $this->params['breadcrumbs'][] = $this->title;
         'filterModel' => $searchModel,
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
-
-            'id',
             'username',
-            'password',
+            //'password',
             'full_name',
             'phone',
-            //'email:email',
+            'email:email',
             //'consent',
             //'admin',
             [
