@@ -46,6 +46,11 @@ class Application extends \yii\db\ActiveRecord
         return 'application';
     }
 
+    public function formName()
+    {
+        return '';
+    }
+
     /**
      * {@inheritdoc}
      */

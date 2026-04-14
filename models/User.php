@@ -31,6 +31,11 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return 'user';
     }
 
+    public function formName()
+    {
+        return '';
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -88,33 +93,37 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
         return static::findOne($id);
     }
 
-    public static function findIdentityByAccessToken($token, $type = null)
-    {
-    }
+    public static function findIdentityByAccessToken($token, $type = null) {}
 
     public function getId()
     {
         return $this->id;
     }
 
-    public function getAuthKey()
-    {
-    }
+    public function getAuthKey() {}
 
-    public function validateAuthKey($authKey)
-    {
-    }
+    public function validateAuthKey($authKey) {}
     // } PKGH IdentityInterface
+
+    public function beforeSave($insert)
+    {
+        if (!parent::beforeSave($insert)) {
+            return false;
+        }
+
+        if ($this->isAttributeChanged('password') && !empty($this->password)) {
+            $this->password = Yii::$app->security->generatePasswordHash($this->password);
+        }
+
+        return true;
+    }
 
     /**
      * Validates password
-     *
-     * @param string $password password to validate
-     * @return bool if password provided is valid for current user
      */
     public function validatePassword($password)
     {
-        return $this->password === $password;
+        return Yii::$app->security->validatePassword($password, $this->password);
     }
 
     /**
@@ -132,5 +141,6 @@ class User extends \yii\db\ActiveRecord implements IdentityInterface
     {
         return boolval($this->admin);
     }
+
 
 }
